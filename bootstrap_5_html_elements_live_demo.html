@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5 &amp; HTML Elements Live Demo</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #f4f7fb; color: #1f2937; }
+    .hero-band { background: linear-gradient(135deg, #0b2559 0%, #2e75b6 100%); color: #ffffff; }
+    .section-card { border: 1px solid #dbe4f0; border-radius: 0.75rem; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Responsive Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">Bootstrap 5 Demo</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#grid-cards">Grid &amp; Cards</a></li>
+          <li class="nav-item"><a class="nav-link" href="#interactive">Tabs &amp; Accordion</a></li>
+          <li class="nav-item"><a class="nav-link" href="#forms">Forms</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tables">Table</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Hero Header + Modal / Offcanvas / Toast Triggers -->
+  <header id="top" class="hero-band py-4 mb-4">
+    <div class="container">
+      <div class="row align-items-center g-3">
+        <div class="col-lg-8">
+          <span class="badge bg-warning text-dark mb-2">Day 2 · ITI ToT Live Demo</span>
+          <h1 class="h2 fw-bold mb-1">All-in-One HTML &amp; Bootstrap 5 Elements</h1>
+          <p class="mb-0 opacity-75">A compact, interactive reference showing grid, cards, forms, tables, modals, tabs, alerts, and progress bars.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <button type="button" class="btn btn-light btn-sm fw-semibold" data-bs-toggle="modal" data-bs-target="#demoModal">Open Modal</button>
+          <button type="button" class="btn btn-outline-light btn-sm fw-semibold" data-bs-toggle="offcanvas" data-bs-target="#demoDrawer">Open Drawer</button>
+          <button type="button" class="btn btn-warning btn-sm fw-semibold" id="toastBtn">Show Toast</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container pb-5">
+
+    <!-- 3. Alerts, Badges & Progress Bar -->
+    <section class="mb-4">
+      <div class="alert alert-info alert-dismissible fade show d-flex align-items-center justify-content-between" role="alert">
+        <div><strong>Live Tip:</strong> Resize the window or open DevTools to watch the 12-column grid reflow automatically.</div>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+
+      <div class="card section-card p-3 bg-white shadow-sm">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <div>
+            <span class="fw-bold me-2">Badges &amp; Interactive Progress:</span>
+            <span class="badge text-bg-primary">HTML5</span>
+            <span class="badge text-bg-success">CSS3</span>
+            <span class="badge text-bg-info">Bootstrap 5</span>
+            <span class="badge rounded-pill text-bg-dark" id="progressLabel">60%</span>
+          </div>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Progress controls">
+            <button type="button" class="btn btn-outline-primary" id="decProgress">-10%</button>
+            <button type="button" class="btn btn-outline-primary" id="incProgress">+10%</button>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-label="Lab completion" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" id="progressBar" style="width: 60%">60%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 12-Column Responsive Grid & Cards -->
+    <section id="grid-cards" class="mb-4">
+      <h2 class="h5 fw-bold mb-3">1. Responsive 12-Column Grid &amp; Cards</h2>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="card section-card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge text-bg-primary mb-2">col-md-4</span>
+              <h3 class="h6 fw-bold">Semantic Structure</h3>
+              <p class="small text-secondary mb-0">Uses <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, and <code>&lt;section&gt;</code> for clean accessibility.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card section-card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge text-bg-success mb-2">col-md-4</span>
+              <h3 class="h6 fw-bold">Utility Classes</h3>
+              <p class="small text-secondary mb-0">Spacing (<code>p-3</code>, <code>mb-4</code>, <code>g-3</code>) and shadows without writing custom CSS.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card section-card h-100 shadow-sm">
+            <div class="card-body">
+              <span class="badge text-bg-warning mb-2">col-md-4</span>
+              <h3 class="h6 fw-bold">Interactive JS</h3>
+              <p class="small text-secondary mb-0">Modals, tabs, accordions, and toasts work out of the box with Bootstrap JS.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Tabs & Accordion -->
+    <section id="interactive" class="mb-4">
+      <h2 class="h5 fw-bold mb-3">2. Tabs &amp; Accordion</h2>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card section-card p-3 bg-white shadow-sm h-100">
+            <ul class="nav nav-tabs mb-3" id="demoTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="html-tab" data-bs-toggle="tab" data-bs-target="#html-pane" type="button" role="tab">HTML</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="css-tab" data-bs-toggle="tab" data-bs-target="#css-pane" type="button" role="tab">CSS</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="js-tab" data-bs-toggle="tab" data-bs-target="#js-pane" type="button" role="tab">JS</button>
+              </li>
+            </ul>
+            <div class="tab-content small">
+              <div class="tab-pane fade show active" id="html-pane" role="tabpanel">HTML5 defines headings, lists, forms, tables, and media elements.</div>
+              <div class="tab-pane fade" id="css-pane" role="tabpanel">Bootstrap 5 provides Flexbox/Grid utilities, responsive breakpoints, and themes.</div>
+              <div class="tab-pane fade" id="js-pane" role="tabpanel">JavaScript powers DOM updates, validation, and asynchronous <code>fetch()</code> calls.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="accordion shadow-sm" id="demoAccordion">
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button py-2" type="button" data-bs-toggle="collapse" data-bs-target="#accOne">What is a Container?</button>
+              </h3>
+              <div id="accOne" class="accordion-collapse collapse show" data-bs-parent="#demoAccordion">
+                <div class="accordion-body small"><code>.container</code> centers content with responsive horizontal padding.</div>
+              </div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed py-2" type="button" data-bs-toggle="collapse" data-bs-target="#accTwo">How do Breakpoints work?</button>
+              </h3>
+              <div id="accTwo" class="accordion-collapse collapse" data-bs-parent="#demoAccordion">
+                <div class="accordion-body small">Prefixes like <code>sm</code>, <code>md</code>, <code>lg</code>, and <code>xl</code> adapt columns to screen widths.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. All HTML Form Elements with Live Validation -->
+    <section id="forms" class="mb-4">
+      <h2 class="h5 fw-bold mb-3">3. HTML Form Elements &amp; Validation</h2>
+      <div class="card section-card p-4 bg-white shadow-sm">
+        <form id="demoForm" class="row g-3 needs-validation" novalidate>
+          <div class="col-md-4">
+            <label for="fullName" class="form-label fw-semibold">Text Input</label>
+            <input type="text" class="form-control" id="fullName" placeholder="e.g., Asha Verma" required>
+            <div class="invalid-feedback">Please enter a name.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="emailInput" class="form-label fw-semibold">Email Input</label>
+            <input type="email" class="form-control" id="emailInput" placeholder="asha@iti.edu.in" required>
+            <div class="invalid-feedback">Enter a valid email address.</div>
+          </div>
+          <div class="col-md-4">
+            <label for="tradeSelect" class="form-label fw-semibold">Select Dropdown</label>
+            <select class="form-select" id="tradeSelect" required>
+              <option value="">Choose trade...</option>
+              <option value="COPA">COPA</option>
+              <option value="Electrician">Electrician</option>
+              <option value="Fitter">Fitter</option>
+            </select>
+            <div class="invalid-feedback">Select a trade.</div>
+          </div>
+
+          <div class="col-md-4">
+            <label for="skillRange" class="form-label fw-semibold">Range Slider: <span id="rangeVal" class="text-primary">7</span>/10</label>
+            <input type="range" class="form-range" min="1" max="10" value="7" id="skillRange">
+          </div>
+          <div class="col-md-4">
+            <span class="form-label fw-semibold d-block">Radio Buttons</span>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="batchMode" id="modeMorning" value="Morning" checked>
+              <label class="form-check-label" for="modeMorning">Morning</label>
+            </div>
+            <div class="form-check form-check-inline">
+              <input class="form-check-input" type="radio" name="batchMode" id="modeAfternoon" value="Afternoon">
+              <label class="form-check-label" for="modeAfternoon">Afternoon</label>
+            </div>
+          </div>
+          <div class="col-md-4 d-flex align-items-end gap-3">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" role="switch" id="labSwitch" checked>
+              <label class="form-check-label" for="labSwitch">Lab Access</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="checkbox" id="agreeCheck" required>
+              <label class="form-check-label" for="agreeCheck">Agree</label>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <label for="notesArea" class="form-label fw-semibold">Textarea</label>
+            <textarea class="form-control" id="notesArea" rows="2" placeholder="Optional mini-project note..."></textarea>
+          </div>
+          <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+            <button class="btn btn-primary" type="submit">Validate &amp; Submit</button>
+            <button class="btn btn-outline-secondary" type="reset" id="resetBtn">Reset</button>
+            <span id="formResult" class="small fw-semibold"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. Searchable Table & List Group -->
+    <section id="tables">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h2 class="h5 fw-bold mb-0">4. Searchable Table &amp; Status Badges</h2>
+        <input type="search" id="tableSearch" class="form-control form-control-sm" style="max-width: 240px;" placeholder="Filter table...">
+      </div>
+      <div class="card section-card bg-white shadow-sm overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-striped table-hover align-middle mb-0" id="demoTable">
+            <thead class="table-dark">
+              <tr><th>Element</th><th>Bootstrap Class</th><th>Use Case</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Button</td><td><code>.btn .btn-primary</code></td><td>Actions &amp; form submits</td><td><span class="badge text-bg-success">Ready</span></td></tr>
+              <tr><td>Card</td><td><code>.card .card-body</code></td><td>Grouped content blocks</td><td><span class="badge text-bg-success">Ready</span></td></tr>
+              <tr><td>Modal</td><td><code>.modal .fade</code></td><td>Dialog overlays</td><td><span class="badge text-bg-info">Interactive</span></td></tr>
+              <tr><td>Table</td><td><code>.table .table-striped</code></td><td>Structured data rows</td><td><span class="badge text-bg-warning">Filterable</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal fade" id="demoModal" tabindex="-1" aria-labelledby="demoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h4 class="modal-title h6 fw-bold" id="demoModalLabel">Bootstrap 5 Modal</h4>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body small">Modals are ideal for confirmations, quick edits, and preview dialogs without leaving the page.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offcanvas Drawer -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="demoDrawer" aria-labelledby="demoDrawerLabel">
+    <div class="offcanvas-header">
+      <h4 class="offcanvas-title h6 fw-bold" id="demoDrawerLabel">Offcanvas Sidebar</h4>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body small">
+      <p>Use an offcanvas drawer for mobile menus, filters, or quick reference lists:</p>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center">HTML5 <span class="badge text-bg-primary rounded-pill">Day 1</span></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">Bootstrap 5 <span class="badge text-bg-success rounded-pill">Day 2</span></li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">PHP &amp; MySQL <span class="badge text-bg-warning rounded-pill">Day 3</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body small">Bootstrap Toast triggered! Zero custom CSS needed.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    let pct = 60;
+    const bar = document.getElementById('progressBar');
+    const lbl = document.getElementById('progressLabel');
+    function updateProgress(delta) {
+      pct = Math.max(0, Math.min(100, pct + delta));
+      bar.style.width = pct + '%';
+      bar.textContent = pct + '%';
+      lbl.textContent = pct + '%';
+    }
+    document.getElementById('incProgress').addEventListener('click', () => updateProgress(10));
+    document.getElementById('decProgress').addEventListener('click', () => updateProgress(-10));
+
+    document.getElementById('toastBtn').addEventListener('click', () => {
+      bootstrap.Toast.getOrCreateInstance(document.getElementById('liveToast')).show();
+    });
+
+    const range = document.getElementById('skillRange');
+    range.addEventListener('input', () => {
+      document.getElementById('rangeVal').textContent = range.value;
+    });
+
+    const form = document.getElementById('demoForm');
+    const result = document.getElementById('formResult');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.classList.add('was-validated');
+      if (form.checkValidity()) {
+        const name = document.getElementById('fullName').value.trim();
+        const trade = document.getElementById('tradeSelect').value;
+        result.className = 'small fw-semibold text-success';
+        result.textContent = `Validated: ${name} (${trade}, Skill ${range.value}/10)`;
+      } else {
+        result.className = 'small fw-semibold text-danger';
+        result.textContent = 'Fix highlighted fields above.';
+      }
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      form.classList.remove('was-validated');
+      result.textContent = '';
+      document.getElementById('rangeVal').textContent = '7';
+    });
+
+    document.getElementById('tableSearch').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll('#demoTable tbody tr').forEach((row) => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
